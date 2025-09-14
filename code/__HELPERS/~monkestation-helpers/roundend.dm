@@ -23,8 +23,8 @@
 		LAZYINITLIST(rewards[ckey])
 		rewards[ckey] += list(list(amount, "Station Goal Completion Bonus"))
 
-	message_admins("As a result of the station goal being completed, [total_crew] players were rewarded [amount] monkecoins each.")
-	log_game("As a result of the station goal being completed, [total_crew] players were rewarded [amount] monkecoins each.")
+	message_admins("As a result of the station goal being completed, [total_crew] players were rewarded [amount] Gems each.")
+	log_game("As a result of the station goal being completed, [total_crew] players were rewarded [amount] Gems each.")
 
 /datum/controller/subsystem/ticker/proc/distribute_rewards(list/coin_rewards)
 	var/hour = round((world.time - SSticker.round_start_time) / 36000)

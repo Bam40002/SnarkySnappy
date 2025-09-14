@@ -37,7 +37,7 @@ export const StoreManager = (props) => {
                 <Button
                   icon="fa-solid fa-coins"
                   content={total_coins}
-                  tooltip="This is your total Monkecoin amount."
+                  tooltip="This is your total Gem amount."
                 />
               }
             >

@@ -25,7 +25,7 @@ export const ATM = (props) => {
             </Stack.Item>
             <Stack.Item>
               <Box>
-                Current Monkecoin Balance: {meta_balance}{' '}
+                Current Gem Balance: {meta_balance}{' '}
                 <i class="fa-solid fa-coins" />
               </Box>
             </Stack.Item>
@@ -36,7 +36,7 @@ export const ATM = (props) => {
           <Section>
             <Stack.Item>
               <Button onClick={() => act('withdraw')}>
-                Withdraw Monkecoins
+                Withdraw Gems
               </Button>
             </Stack.Item>
             <Stack.Item>
@@ -69,7 +69,7 @@ export const ATM = (props) => {
               <Stack.Item>
                 <Box>
                   and this could be yours for the low price of {flash_sale_cost}{' '}
-                  Monkecoins!
+                  Gems!
                 </Box>
               </Stack.Item>
               <Stack.Item>

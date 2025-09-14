@@ -1,6 +1,6 @@
 /obj/machinery/atm
 	name = "ATM"
-	desc = "You can withdraw or deposit Monkecoins in here, also acts as a terminal for flash sale items."
+	desc = "You can withdraw or deposit Gems in here, also acts as a terminal for flash sale items."
 
 	density = FALSE
 	active_power_usage = 0
@@ -152,7 +152,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/atm, 30)
 		return
 
 	var/current_balance = living_user.client.prefs.metacoins
-	var/withdraw_amount = tgui_input_number(living_user, "How many Monkecoins would you like to withdraw?", "ATM", 0 , current_balance, 0)
+	var/withdraw_amount = tgui_input_number(living_user, "How many Gems would you like to withdraw?", "ATM", 0 , current_balance, 0)
 
 	if(!withdraw_amount)
 		return
@@ -172,11 +172,11 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/atm, 30)
 		return
 
 	var/current_balance = living_user.client.prefs.metacoins
-	if(tgui_alert(living_user, "Are you sure you would like to purchase a lootbox for [LOOTBOX_COST] monkecoins?", "Balance: [current_balance]", list("Yes", "No")) != "Yes")
+	if(tgui_alert(living_user, "Are you sure you would like to purchase a lootbox for [LOOTBOX_COST] Gems?", "Balance: [current_balance]", list("Yes", "No")) != "Yes")
 		return
 
 	if(!living_user.client.prefs.has_coins(LOOTBOX_COST))
-		to_chat(living_user, span_warning("Not enough monkecoins."))
+		to_chat(living_user, span_warning("Not enough Gems."))
 		return
 
 	if(!living_user.client.prefs.adjust_metacoins(living_user.client.ckey, -LOOTBOX_COST, "Bought a lootbox"))
@@ -202,7 +202,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/atm, 30)
 		if(QDELETED(attacked_coins) || !user.temporarilyRemoveItemFromInventory(attacked_coins, force = TRUE))
 			return
 		if(attacked_coins.amount != coin_amount)
-			stack_trace("Monkecoin stack amount somehow changed while removing from inventory (from [coin_amount] to [attacked_coins.amount])")
+			stack_trace("Gem stack amount somehow changed while removing from inventory (from [coin_amount] to [attacked_coins.amount])")
 		qdel(attacked_coins)
 		var/ckey = user.client?.ckey
 		if(!user.client?.prefs?.adjust_metacoins(ckey, coin_amount, "Deposited coins to an ATM", donator_multiplier = FALSE))
@@ -263,8 +263,8 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/atm, 30)
 
 
 /obj/item/stack/monkecoin
-	name = "monkecoin"
-	singular_name = "monkecoin"
+	name = "gems"
+	singular_name = "gem"
 	icon = 'monkestation/icons/obj/monkecoin.dmi'
 	icon_state = "monkecoin"
 	amount = 1
@@ -285,7 +285,7 @@ MAPPING_DIRECTIONAL_HELPERS(/obj/machinery/atm, 30)
 /obj/item/stack/monkecoin/update_desc()
 	. = ..()
 	var/total_worth = get_item_credit_value()
-	desc = "Monkecoin, it's the backbone of the economy. "
+	desc = "Gems, they're the backbone of the economy. "
 	desc += "It's worth [total_worth] credit[(total_worth > 1) ? "s" : null] in total."
 	update_icon_state()
 
